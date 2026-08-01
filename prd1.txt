@@ -1,0 +1,98 @@
+✅ ECHOGUARD – PRD (Hackathon Ready)
+Product Name: EchoGuard
+Tagline: “Break the echo — paste any headline or article → instant credibility, facts, and balance in seconds”
+Version: Hackathon MVP (v1.0) – 12–24 hour build
+Date: March 2026
+1. Executive Summary
+EchoGuard is a real-time AI-powered misinformation shield that goes beyond binary “fake/real” detection. It explains why content is misleading, surfaces verified facts from trusted sources, detects emotional manipulation and bias, and actively combats echo chambers by presenting balanced perspectives.
+Ideal for the Fake News Detection problem statement.
+One-click demo: Paste text → beautiful, explainable analysis dashboard in <2 seconds.
+Judges will love: multi-signal scoring, explainability, depolarization focus, and strong social impact (reducing polarization + mental strain from manipulative content).
+2. Problem Statement
+
+Fake news spreads 6× faster than truth.
+Echo chambers reinforce biased views and propaganda.
+Most tools flag content without context, explanations, or remedies.
+Sensationalism, clickbait, and emotional manipulation fuel anxiety, division, and distrust.
+
+Target Users
+
+Everyday social media scrollers (18–35)
+Students, journalists, fact-checkers
+People exposed to news during elections, crises, or viral events
+
+3. Solution Overview
+A clean web app: paste headline/article/URL → get a unified EchoGuard Analysis Dashboard with 6 intelligent signals that together guard against misinformation echoes.
+4. Core Features + Exact Input → Output (MVP)
+Feature 1: Credibility Score
+Input: Any text/headline/article (max 500 words)
+Output Example:
+textCredibility Score: 12.4%  
+Fake Probability: 87.6%
+Feature 2: Emotional / Manipulative Language Warning
+Input: Same text
+Output Example:
+text⚠️ HIGH – Emotional manipulation & sensational tone detected  
+Dominant emotion: surprise (78.4%)  
+Trigger words: “they don’t want you to know”, “shocking”
+Feature 3: Bias Meter
+Input: Same text
+Output Example:
+textBias Meter: RIGHT leaning / Biased (82.6%)  
+Note: Propaganda pattern likely (high confidence bias)
+Feature 4: Source Reliability
+Input: URL or domain (optional)
+Output Example:
+textSource Reliability: HIGH (90/100) – Reuters.com
+Feature 5: Clickbait Detection
+Input: Headline
+Output Example:
+textClickbait: Yes (91.2%)
+Feature 6: Depolarisation Panel (Core Differentiator)
+Input: Same text
+Output Example:
+textBalanced Perspectives from trusted sources:
+• “No evidence of microchips in vaccines” – Reuters  
+• “Official WHO fact-check” – BBC  
+• “Government health statement” – AP News
+Feature 7: User Feedback Loop (Bonus if time)
+Input: User clicks “Misleading” / “Accurate” / “Unclear”
+Output: Real-time score adjustment (stored via Appwrite)
+Voice Assistant (Nice-to-have)
+One-click “Read Analysis Aloud” (browser SpeechSynthesis API)
+5. User Flow (Ultra-Simple – 3 Steps)
+
+Land on web app → prominent paste box + “Analyze” button
+Paste content (text / headline / URL) → hit Analyze
+Instant dashboard loads: color-coded cards (green/red/yellow), progress bars, explanations, and balanced sources section
+→ Optional: Speak button or “Share this analysis”
+
+User time: <10 seconds end-to-end.
+6. Technical Architecture (Hackathon-Optimized)
+textFrontend (React / Lovable / Stitch generated)
+     ↓
+FastAPI Backend (Python)
+     ↓
+Parallel inference:
+   • DistilBERT fake-news (Credibility)
+   • Emotion model (Manipulation)
+   • Bias classifier
+   • Clickbait Random Forest
+   • Hardcoded + lookup (Source Reliability)
+   • NewsAPI query (Depolarisation)
+     ↓
+Appwrite (feedback storage + optional auth)
+Exact Tech Stack
+
+Frontend: React + Tailwind (or Lovable/Stitch for rapid gen)
+Backend: FastAPI
+AI (all pre-trained – zero training):
+Credibility: dhruvpal/fake-news-bert or similar DistilBERT
+Emotion/Manipulation: j-hartmann/emotion-english-distilroberta-base
+Bias: d4data/bias-detection-model or Arstacity/political-bias-classifier
+Clickbait: Devishetty100/clickbait-detector (lightweight RF)
+
+Data: NewsAPI.org (free key) + small trusted-sources dict
+BaaS: Appwrite
+Deploy: Vercel / Railway / Replit (fast & free)
+
